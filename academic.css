@@ -1,18 +1,24 @@
 /* Shared typography and layout for the English and Chinese homepages. */
 [hidden] { display: none !important; }
 :root {
-  --paper: #fff;
-  --paper-deep: #f5f5f5;
-  --ink: #282828;
-  --muted: #626262;
-  --accent: #315674;
-  --rule: #e2e2e2;
+  --paper: #fbfaf7;
+  --paper-deep: #f2efe8;
+  --ink: #252823;
+  --muted: #555b53;
+  --accent: #2d5949;
+  --rule: #dcded6;
+  --latin-font: "Aptos", "Segoe UI", "Helvetica Neue", "Liberation Sans", Arial;
+  --chinese-font: "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+  --body-font: var(--latin-font), var(--chinese-font);
+  --ui-font: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 body {
-  font-family: Georgia, "Times New Roman", "Songti SC", SimSun, serif;
+  font-family: var(--body-font);
   font-size: 17px;
   line-height: 1.7;
 }
+h1, h2, h3, .nav-name, .bio-text, .interest-tag,
+.timeline-item .date, .award-item .award-year, footer { font-family: var(--body-font); }
 h1, h2, h3 { font-weight: 400; letter-spacing: normal; }
 h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.25; }
 h2 { font-size: 1.28rem; margin-bottom: 0.8rem; }
@@ -23,39 +29,32 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   position: static;
   min-height: 76px;
   padding: 0 max(32px, calc((100vw - 900px) / 2));
-  background: #fff;
+  background: var(--paper);
   border-top: 0;
   border-bottom: 1px solid var(--rule);
 }
 .nav-name { font-size: 1rem; font-weight: 400; letter-spacing: normal; }
 .nav-links { gap: 1.5rem; }
 .nav-link, .cv-link, .language-link {
-  font-family: Arial, "Microsoft YaHei", sans-serif;
+  font-family: var(--ui-font);
   font-size: 0.86rem;
   font-weight: 400;
   letter-spacing: normal;
   text-transform: none;
 }
 .nav-link { padding: 1rem 0; }
+.english-name:lang(en) { font-family: var(--latin-font), sans-serif; }
 .nav-link::after { display: none; }
 .nav-link.active { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
 .language-link { border: 0; padding-left: 0; }
 #main-content { width: min(900px, calc(100% - 64px)); padding: 3.3rem 0 4rem; }
-.page-section.active { grid-template-columns: minmax(0, 1fr) 145px; gap: 3rem; }
-.section-nav { top: 2rem; padding-top: 0; border: 0; }
-.section-nav-title {
-  color: var(--muted);
-  font-family: Arial, "Microsoft YaHei", sans-serif;
-  font-size: 0.78rem;
-  font-weight: 400;
-  letter-spacing: normal;
-  text-transform: none;
-}
-.section-nav a { padding: 0.35rem 0; font-size: 0.88rem; }
+.page-section.active { display: block; }
+.section-content { max-width: 740px; }
+#page-publications .section-content { max-width: 760px; }
 .about-header { gap: 1.8rem; padding-bottom: 0; margin-bottom: 2.2rem; border: 0; }
 .about-photo { width: 160px; height: auto; background: transparent; overflow: visible; }
 .about-photo img { width: 100%; height: auto; object-fit: contain; }
-.about-info .subtitle { color: var(--ink); font-style: normal; font-size: 1rem; }
+.about-info .subtitle { color: var(--ink); font-family: var(--body-font); font-style: normal; font-size: 1rem; }
 .about-info .affiliation { font-size: 0.95rem; }
 .bio-text { font-size: 1rem; line-height: 1.8; }
 .section-block { margin-bottom: 2.3rem; }
@@ -66,12 +65,20 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .role-org { display: block; }
 .interest-tag { padding-left: 0; font-size: 0.98rem; }
 .interest-tag::before { display: none; }
-.pub-item { padding: 0 0 1.6rem; border: 0; }
-.pub-item:last-child { padding-bottom: 0; border: 0; }
-.pub-title { font-size: 1rem; }
-.pub-title-en { color: var(--ink); font-style: normal; font-size: 0.98rem; }
-.pub-meta { font-size: 0.9rem; }
-.pub-status { font-size: inherit; font-weight: 400; letter-spacing: normal; text-transform: none; }
+#page-publications h2 { font-size: 1.6rem; margin-bottom: 0.65rem; }
+#page-publications #translations-list { margin-top: 2.5rem; }
+.pub-item { padding: 1.15rem 0 1.4rem; border-top: 1px solid var(--rule); }
+.pub-item:last-child { border-bottom: 0; }
+.pub-title { font-family: inherit; font-size: 1.14rem; font-weight: 600; line-height: 1.45; margin: 0; }
+.pub-title-alt { color: var(--muted); font-size: 0.94rem; line-height: 1.5; margin-top: 0.3rem; }
+.pub-authors { margin-top: 0.55rem; }
+.pub-meta { font-size: 0.95rem; margin-top: 0.2rem; }
+.pub-status { margin-left: 0; font-size: inherit; font-weight: 400; letter-spacing: normal; text-transform: none; }
+.pub-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin-top: 0.6rem; }
+.pub-links a { text-decoration: underline; text-underline-offset: 0.2em; }
+.publication-preview { margin-top: 0.65rem; }
+.publication-preview summary { color: var(--accent); cursor: pointer; }
+.publication-figure { margin-top: 0.65rem; }
 .publication-figure img { border: 0; filter: none; }
 .award-item { border: 0; padding: 0.35rem 0; }
 .award-group-title {
@@ -90,7 +97,6 @@ html[lang="zh-CN"] body { line-height: 1.85; }
   .nav-link { padding: 0.65rem 0 0.9rem; }
   #main-content, footer { width: calc(100% - 40px); }
   #main-content { padding-top: 2rem; }
-  .page-section.active { display: block; }
   .about-header { align-items: center; gap: 1.2rem; }
   .about-photo { width: 120px; height: auto; }
   .award-item { grid-template-columns: 1fr; }

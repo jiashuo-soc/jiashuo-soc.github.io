@@ -76,10 +76,6 @@ a:hover { color: var(--ink); }
 .page-section { display: none; }
 .page-section.active { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 5rem; align-items: start; }
 .section-content { min-width: 0; }
-.section-nav { position: sticky; top: 6.3rem; padding-top: 0.7rem; border-top: 1px solid var(--ink); }
-.section-nav-title { margin-bottom: 0.7rem; color: var(--ink); font-size: 0.69rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-.section-nav a { display: block; padding: 0.28rem 0; color: var(--muted); font-family: Georgia, "Times New Roman", serif; font-size: 0.88rem; line-height: 1.35; }
-.section-nav a:hover { color: var(--accent); }
 
 .about-header { display: flex; gap: 2rem; align-items: center; margin-bottom: 3rem; padding-bottom: 2.2rem; border-bottom: 1px solid var(--rule); }
 .about-photo {
@@ -111,7 +107,6 @@ a:hover { color: var(--ink); }
 .pub-item { padding: 1.35rem 0 1.55rem; border-top: 1px solid var(--rule); }
 .pub-item:last-child { border-bottom: 1px solid var(--rule); }
 .pub-title { font-family: "Songti SC", SimSun, Georgia, serif; font-size: 1.03rem; font-weight: 700; line-height: 1.65; }
-.pub-title-en { max-width: 700px; margin-top: 0.4rem; color: #514b44; font-family: Georgia, "Times New Roman", serif; font-size: 0.96rem; font-style: italic; line-height: 1.55; }
 .pub-meta { margin-top: 0.35rem; color: var(--muted); font-size: 0.87rem; }
 .pub-status { display: inline-block; margin-left: 0.35rem; color: var(--accent); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.025em; text-transform: uppercase; }
 .publication-preview { margin-top: 1.1rem; }
@@ -142,7 +137,6 @@ footer { width: min(920px, calc(100% - 64px)); margin: 0 auto; padding: 1.5rem 0
   #main-content, footer { width: calc(100% - 40px); }
   #main-content { padding: 2.6rem 0 3.5rem; }
   .page-section.active { display: block; }
-  .section-nav { display: none; }
   .about-header { align-items: flex-start; gap: 1.2rem; }
   .about-photo { width: 88px; height: 132px; }
   .timeline-item { grid-template-columns: 1fr; gap: 0.15rem; }
@@ -274,16 +268,6 @@ footer { width: min(920px, calc(100% - 64px)); margin: 0 auto; padding: 1.5rem 0
 
     </div>
 
-    <aside class="section-nav" aria-label="关于页面目录">
-      <div class="section-nav-title">本页目录</div>
-      <a href="#about-profile">个人信息</a>
-      <a href="#about-bio">简介</a>
-      <a href="#about-education">教育经历</a>
-      <a href="#about-interests">研究兴趣</a>
-      <a href="#about-teaching">教学经历</a>
-      <a href="#about-memberships">学术组织</a>
-      <a href="#about-awards">奖学金与荣誉</a>
-    </aside>
 
   </section>
 
@@ -308,40 +292,38 @@ footer { width: min(920px, calc(100% - 64px)); margin: 0 auto; padding: 1.5rem 0
 
     <ul class="pub-list">
       <li class="pub-item">
-        <div class="pub-title" lang="zh">士大夫的社会世界建构与演变：基于曾国藩日记/通信的案例研究</div>
-        <div class="pub-title-en">The Social World of Scholar-Officials in Traditional China:<br>A Micro-Sociological Analysis of Zeng Guofan's Diary and Correspondence</div>
-        <div class="pub-meta">周雪光、张家硕，2026 · 《社会》第2期 · CSSCI</div>
+        <h3 class="pub-title">士大夫的社会世界建构与演变：基于曾国藩日记/通信的案例研究</h3>
+        <p class="pub-title-alt" lang="en">The Social World of Scholar-Officials in Traditional China: A Micro-Sociological Analysis of Zeng Guofan's Diary and Correspondence</p>
+        <p class="pub-authors">周雪光、<strong>张家硕</strong></p>
+        <div class="pub-meta">《社会》第2期，2026 · CSSCI</div>
         <div class="pub-meta">全文转载于《人大复印报刊资料》2026年第7期</div>
-        <div class="pub-meta"><a href="../士大夫的社会世界建构与演变.pdf">[原刊 PDF]</a> · <a href="../曾国藩-人大转载.pdf">[人大转载 PDF]</a></div>
-        <div class="publication-preview" id="publications-preview" aria-label="Figure from the article">
+        <div class="pub-links"><a href="../士大夫的社会世界建构与演变.pdf">原刊 PDF</a> <a href="../曾国藩-人大转载.pdf">人大转载 PDF</a></div>
+        <details class="publication-preview" id="publications-preview">
+          <summary>查看曾国藩社会交往网络图</summary>
           <figure class="publication-figure">
             <img src="../zeng-guofan-social-network.png" alt="曾国藩社会交往网络图：不同颜色的节点表示家族、湘乡同乡、湖南同乡、同年、清廷官僚和湘军">
           </figure>
-        </div>
+        </details>
       </li>
       <li class="pub-item">
-        <div class="pub-title" lang="zh">冒滥与抑遏之外：雍正朝西北军前效力群体的“自首潮”（1725–1729）</div>
-        <div class="pub-title-en">Beyond Deceptive and Deserved Credits: Self-Rectification of Officials Earning Promotion in the Qing's Northwestern Campaigns during the Early Yongzheng Reign (1725–1729)</div>
-        <div class="pub-meta">田耕、张家硕 · 《清史研究》 · 导师共同作者 <span class="pub-status">接收</span> · CSSCI</div>
+        <h3 class="pub-title">冒滥与抑遏之外：雍正朝西北军前效力群体的“自首潮”（1725–1729）</h3>
+        <p class="pub-title-alt" lang="en">Beyond Deceptive and Deserved Credits: Self-Rectification of Officials Earning Promotion in the Qing's Northwestern Campaigns during the Early Yongzheng Reign (1725–1729)</p>
+        <p class="pub-authors">田耕、<strong>张家硕</strong></p>
+        <div class="pub-meta">《清史研究》 · <span class="pub-status">接收</span> · CSSCI</div>
       </li>
     </ul>
 
-    <h2 id="translations-list" style="margin-top:2rem;">译作</h2>
+    <h2 id="translations-list">译作</h2>
 
     <ul class="pub-list">
       <li class="pub-item">
-        <div class="pub-title" lang="zh">田野研究中的实地纠葛与质量标准：20世纪中期芝加哥大学与哥伦比亚大学社会学之比较</div>
+        <h3 class="pub-title">田野研究中的实地纠葛与质量标准：20世纪中期芝加哥大学与哥伦比亚大学社会学之比较</h3>
         <div class="pub-meta">丹尼尔·门奇克 著，张家硕 译，2026 · 王利平：《逆旅行人：芝加哥大学社会科学传统》，北京大学出版社，第267-290页。</div>
       </li>
     </ul>
 
     </div>
 
-    <aside class="section-nav" aria-label="论文页面目录">
-      <div class="section-nav-title">本页目录</div>
-      <a href="#publications-list">论文发表</a>
-      <a href="#translations-list">译作</a>
-    </aside>
 
   </section>
 
@@ -371,11 +353,6 @@ footer { width: min(920px, calc(100% - 64px)); margin: 0 auto; padding: 1.5rem 0
 
     </div>
 
-    <aside class="section-nav" aria-label="联系页面目录">
-      <div class="section-nav-title">本页目录</div>
-      <a href="#contact-info">联系方式</a>
-      <a href="#contact-links" hidden>学术主页</a>
-    </aside>
 
   </section>
 
